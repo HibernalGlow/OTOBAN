@@ -1,0 +1,14 @@
+name: otoban_reader_document
+description: Host-neutral article document and safe WebView reader-mode payloads.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+dependencies:
+  otoban_web_core:
+    path: ../otoban_web_core
+
+dev_dependencies:
+  test: ^1.24.0
