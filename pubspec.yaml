@@ -1,0 +1,13 @@
+name: otoban_workspace
+publish_to: none
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+workspace:
+  - packages/otoban_web_core
+  - packages/otoban_reader_document
+  - packages/otoban_browser
+  - upstream/fushi/packages/fushi_web_core
+  - upstream/fushi/packages/fushi_failures
+  - upstream/fushi/packages/fushi_ffi_view
