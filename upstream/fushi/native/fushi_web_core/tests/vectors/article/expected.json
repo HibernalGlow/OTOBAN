@@ -1,0 +1,60 @@
+{
+  "note": "Otoban keeps synthetic article vectors and removes cases whose source HTML is excluded from the filtered snapshot.",
+  "cases": [
+    {
+      "file": "synthetic_hameln_like.html",
+      "url": "https://syosetu.org/novel/12345/2.html",
+      "expect": {
+        "title": "第2話　雨の駅",
+        "workTitle": "合成テスト作品",
+        "author": "テスト作者",
+        "lang": "ja",
+        "siteRule": "hameln",
+        "method": "site",
+        "workKey": "syosetu.org/novel/12345",
+        "next": "https://syosetu.org/novel/12345/3.html",
+        "prev": "https://syosetu.org/novel/12345/1.html",
+        "toc": "https://syosetu.org/novel/12345/",
+        "excerptPrefix": "改札を抜けると",
+        "minChars": 60,
+        "xhtmlContains": [
+          "<ruby><rb>少年</rb><rp>(</rp><rt>しょうねん</rt><rp>)</rp></ruby>",
+          "<p><br/></p>"
+        ],
+        "xhtmlNotContains": [
+          "前書き",
+          "後書き",
+          "感想",
+          "広告"
+        ]
+      }
+    },
+    {
+      "file": "synthetic_zh_generic.html",
+      "url": "https://zh.example/book/321/12.html",
+      "expect": {
+        "title": "第十二章 夜行列车",
+        "workTitle": "合成测试小说",
+        "author": "测试作者",
+        "lang": "zh",
+        "siteRule": null,
+        "method": "readability",
+        "workKey": "zh.example/book/321",
+        "next": "https://zh.example/book/321/13.html",
+        "prev": "https://zh.example/book/321/11.html",
+        "toc": "https://zh.example/book/321/",
+        "excerptPrefix": "列车在夜色中穿过山谷",
+        "minChars": 140,
+        "xhtmlContains": [
+          "橘子很凉"
+        ],
+        "xhtmlNotContains": [
+          "最新域名",
+          "红包",
+          "上一章",
+          "关于我们"
+        ]
+      }
+    }
+  ]
+}

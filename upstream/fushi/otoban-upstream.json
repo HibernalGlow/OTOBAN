@@ -1,0 +1,552 @@
+{
+  "repository": "https://github.com/hajisensai/Fushi.git",
+  "ref": "develop",
+  "revision": "996a89f00fa253ce66b11782d1eedd2bc67958f4",
+  "paths": [
+    "LICENSE",
+    "native/fushi_web_core",
+    "packages/fushi_web_core",
+    "packages/fushi_failures",
+    "packages/fushi_ffi_view"
+  ],
+  "exclude_paths": [
+    "native/fushi_web_core/tests/vectors/article/inputs/jjwxc_2456_2.html",
+    "native/fushi_web_core/tests/vectors/article/inputs/kakuyomu_1177354054881165840_ep.html",
+    "native/fushi_web_core/tests/vectors/article/inputs/syosetu_n9669bk_1.html",
+    "native/fushi_web_core/tests/vectors/article/inputs/syosetu_n9669bk_10.html",
+    "native/fushi_web_core/tests/vectors/article/tools/trim_fixtures.py",
+    "native/fushi_web_core/tests/vectors/comic_ad/tools/record_dart_outputs.dart",
+    "native/fushi_web_core/verify_abi.sh",
+    "native/fushi_web_core/build_windows_dll.ps1",
+    "packages/fushi_web_core/analysis_options.yaml",
+    "packages/fushi_ffi_view/analysis_options.yaml"
+  ],
+  "adapted_sources": [
+    {
+      "source": "fushi/lib/src/web_browser/features/reader_mode/web_reader_mode_document.dart",
+      "destination": "packages/otoban_reader_document/lib/otoban_reader_document.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "kWebReaderModeMinChars",
+        "WebReaderModeTheme",
+        "webReaderModeAccepts",
+        "resolveWebArticleImages",
+        "buildWebReaderModeBody",
+        "buildWebReaderModeCss"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/features/reader_mode/web_reader_mode_feature.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_reader_mode_feature.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebReaderModeExtractor",
+        "WebBrowserReaderModeFeature",
+        "webReaderModeSupportsUrl",
+        "webReaderModeThemeOf",
+        "webCssColor"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/features/web_browser_feature.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_feature.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserFeature",
+        "WebBrowserFeatureNotifier",
+        "WebBrowserActionPlacement",
+        "WebBrowserAction"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/web_browser_fullscreen.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_fullscreen.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserFullscreenFit",
+        "webBrowserFullscreenOrientations",
+        "webBrowserFullscreenSplit",
+        "WebBrowserPageFullscreenReport"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/web_browser_scroll_collapse.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_scroll_collapse.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "kWebBrowserCollapseScrollThreshold"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/web_browser_sites.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_sites.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserSite",
+        "parseWebBrowserSites"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/web_browser_prefs.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_sites.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserTabStyle"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/web_browser_suggestions.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_suggestions.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserSuggestionKind",
+        "WebBrowserSuggestion",
+        "rankWebBrowserLocalSuggestions",
+        "parseOpenSearchSuggestions",
+        "mergeWebBrowserSuggestions"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/data/web_browser_store.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_store.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserStore",
+        "WebBrowserHistoryEntry",
+        "WebBrowserBookmark",
+        "WebBrowserSession",
+        "WebBrowserClosedTab"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/data/memory_web_browser_store.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_memory_browser_store.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "MemoryWebBrowserStore"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/data/web_browser_site_settings.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_site_settings.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserSitePermission",
+        "webBrowserEffectiveDecision",
+        "WebBrowserPermissionDecision",
+        "webBrowserOriginOf"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tabs/web_browser_tab.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_tab.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserTab",
+        "WebBrowserLoadError",
+        "WebBrowserLoadErrorKind"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tabs/web_browser_tab_host.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_tab_host.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserTabHost"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tabs/web_browser_tabs_controller.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_browser_tabs_controller.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "kWebBrowserMaxLiveTabs",
+        "kWebBrowserSessionSaveDebounce",
+        "WebBrowserTabsController"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/utils/state_resource_scope.dart",
+      "destination": "packages/otoban_browser/lib/src/core/otoban_state_resource_scope.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "StateResourceScope"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/media/manga/web/web_comic_scan.dart",
+      "destination": "packages/otoban_browser/lib/src/media/otoban_media_scanner.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebComicScannedImage",
+        "WebComicScanResult",
+        "normalizeWebComicScan",
+        "resolveWebComicUrl"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/media/manga/web/web_comic_scanner.dart",
+      "destination": "packages/otoban_browser/lib/src/media/otoban_media_scanner.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "kWebComicScannerAsset",
+        "WebComicScanException"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/assets/web_comic/web_comic_scanner.js",
+      "destination": "packages/otoban_browser/lib/src/media/otoban_media_scanner_script.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "querySelectorAll",
+        "naturalWidth"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_adblock/web_adblock_wiring.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_adblock_wiring.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebAdblockPolicy",
+        "kWebAdblockCosmeticScript",
+        "kWebAdblockUserScriptGroup"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_context_menu.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_context_menu.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserHitTarget",
+        "webBrowserHitTargetFromHitTest",
+        "webBrowserHitTargetFromJs",
+        "WebBrowserContextMenuItem",
+        "webBrowserContextMenuItems"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_load_errors.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_load_errors.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "webBrowserLoadErrorKindOf",
+        "classifyWebBrowserMainFrameError",
+        "WebBrowserNavigationLog",
+        "isWebBrowserHttpErrorCandidate",
+        "shouldShowWebBrowserHttpError",
+        "kWebBrowserBlankPageProbeScript"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_page_scripts.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_page_scripts.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "kWebBrowserScrollHandler",
+        "kWebBrowserFullscreenHandler",
+        "kWebBrowserContextMenuHandler",
+        "kWebBrowserScrollScript",
+        "webBrowserFullscreenScript"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_page_settings.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_page_settings.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "webBrowserDesktopModeSupportedOn",
+        "webBrowserDesktopUserAgentFrom",
+        "webBrowserUserAgentFor",
+        "WebBrowserTextZoomMode"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_tab_view.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_tab_view.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserTabView",
+        "WebBrowserTabViewState"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_visit_recorder.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_visit_recorder.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserVisitRecorder"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_new_window_policy.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_webview_guards.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "webBrowserPopupPermission",
+        "WebBrowserNewWindowVerdict",
+        "webBrowserNewWindowVerdict"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/webview/webview_escape_policy.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_webview_guards.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebViewEscapePermission",
+        "WebViewEscapeRequest",
+        "WebViewActivation",
+        "webViewPlatformActivation",
+        "webViewMayEscape",
+        "webViewJavaScriptCanOpenWindowsAutomatically"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/webview/webview_new_window.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_webview_guards.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "declineWebViewNewWindow"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/webview/web_payload_limits.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_webview_guards.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "kWebPayloadTinyMaxChars",
+        "kWebPayloadSmallMaxChars",
+        "kWebPayloadMediumMaxChars",
+        "webPayloadWithinLimit"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/webview/webview_death_guard.dart",
+      "destination": "packages/otoban_browser/lib/src/tab_view/otoban_webview_guards.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebViewDeathGuard"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/pages/implementations/fushi_web_browser_page.dart",
+      "destination": "packages/otoban_browser/lib/src/ui/otoban_browser_widget.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "FushiWebBrowserPage"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/pages/implementations/web_browser/web_browser_layout.dart",
+      "destination": "packages/otoban_browser/lib/src/ui/otoban_browser_layout.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserShellLayout",
+        "webBrowserShellLayout",
+        "kWebBrowserSidebarWidth"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/pages/implementations/web_browser/web_browser_address_bar.dart",
+      "destination": "packages/otoban_browser/lib/src/ui/otoban_address_bar.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserAddressBar",
+        "WebBrowserAddressBarState"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_error_view.dart",
+      "destination": "packages/otoban_browser/lib/src/ui/otoban_error_view.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserErrorCopy",
+        "webBrowserErrorCopyOf",
+        "WebBrowserErrorView"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_favicon.dart",
+      "destination": "packages/otoban_browser/lib/src/ui/otoban_favicon.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserFavicon"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/web_browser/tab_view/web_browser_find_bar.dart",
+      "destination": "packages/otoban_browser/lib/src/ui/otoban_find_bar.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserFindBar",
+        "WebBrowserFindBarState"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/pages/implementations/web_browser/web_browser_menus.dart",
+      "destination": "packages/otoban_browser/lib/src/ui/otoban_menus.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserMenuItem",
+        "WebBrowserMenuItems",
+        "WebBrowserMenuWidget"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    },
+    {
+      "source": "fushi/lib/src/pages/implementations/web_browser/web_browser_tab_lists.dart",
+      "destination": "packages/otoban_browser/lib/src/ui/otoban_tab_lists.dart",
+      "method": "adapted_snapshot",
+      "required_symbols": [
+        "WebBrowserTabCallbacks",
+        "WebBrowserTabStrip",
+        "WebBrowserSidebar",
+        "WebBrowserTabGrid"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE",
+      "license_review": "pending downstream compatibility decision"
+    }
+  ],
+  "license_inventory": [
+    {
+      "paths": [
+        "packages/fushi_web_core",
+        "packages/fushi_failures",
+        "packages/fushi_ffi_view"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Fushi repository root LICENSE; package directories have no separate LICENSE file",
+      "review": "pending downstream compatibility decision"
+    },
+    {
+      "paths": [
+        "packages/otoban_reader_document",
+        "packages/otoban_browser"
+      ],
+      "declared_license": "GPL-3.0",
+      "license_basis": "Derived from Fushi UI/browser/reader modules under Fushi repository root LICENSE",
+      "review": "pending downstream compatibility decision"
+    },
+    {
+      "paths": [
+        "native/fushi_web_core"
+      ],
+      "declared_license": "MPL-2.0",
+      "license_basis": "native/fushi_web_core/Cargo.toml and crate README"
+    }
+  ],
+  "transformations": [
+    "Remove article regression cases whose input HTML is listed in exclude_paths.",
+    "Track decoupled Fushi browser/reader modules in adapted_sources with required_symbols verification while excluding coupled fushi app dependencies from upstream/fushi."
+  ]
+}
