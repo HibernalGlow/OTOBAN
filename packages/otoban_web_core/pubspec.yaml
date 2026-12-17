@@ -1,0 +1,14 @@
+name: otoban_web_core
+description: Otoban facade for Fushi's filtered web-content core.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+dependencies:
+  fushi_web_core:
+    path: ../../upstream/fushi/packages/fushi_web_core
+
+dev_dependencies:
+  test: ^1.24.0
