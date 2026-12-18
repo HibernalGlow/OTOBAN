@@ -14,4 +14,5 @@ export 'package:fushi_web_core/fushi_web_core.dart'
         WebNovelIngestStatus,
         WebNovelSnapshot,
         FushiWebCoreLibrary,
+        NativeLibraryUnavailableError,
         kWebArticleImagePlaceholderPrefix;

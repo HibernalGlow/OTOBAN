@@ -61,14 +61,9 @@ bool otobanCookieMatchesUri(
   final String rawPath = (cookie.path ?? '/').trim();
   if (rawPath.isNotEmpty && rawPath != '/') {
     final String uriPath = mediaUri.path.isEmpty ? '/' : mediaUri.path;
-    final String normCookiePath =
-        rawPath.endsWith('/') && rawPath.length > 1
-        ? rawPath.substring(0, rawPath.length - 1)
-        : rawPath;
     final bool pathMatch =
-        uriPath == normCookiePath ||
-        uriPath.startsWith('$normCookiePath/') ||
-        rawPath.endsWith('/') && uriPath.startsWith(rawPath);
+        uriPath == rawPath ||
+        uriPath.startsWith(rawPath.endsWith('/') ? rawPath : '$rawPath/');
     if (!pathMatch) return false;
   }
 
@@ -153,22 +148,15 @@ class OtobanMediaScanner {
     // Look up cookies strictly per media item's own URI domain; never reuse
     // pageUri's cookies on cross-domain media URLs and never place Cookie on
     // collection-level headers.
-    final Map<String, String?> cookieByOrigin = <String, String?>{};
+
     final List<OtobanMediaItem> withCookies = <OtobanMediaItem>[];
     for (final OtobanMediaItem item in normalized.items) {
       if (item.uri.scheme != 'http' && item.uri.scheme != 'https') {
         withCookies.add(item);
         continue;
       }
-      final String scopeKey =
-          '${item.uri.scheme}://${item.uri.host.toLowerCase()}${item.uri.hasPort ? ':${item.uri.port}' : ''}';
-      final String? itemCookie;
-      if (cookieByOrigin.containsKey(scopeKey)) {
-        itemCookie = cookieByOrigin[scopeKey];
-      } else {
-        itemCookie = await cookieHeader(item.uri);
-        cookieByOrigin[scopeKey] = itemCookie;
-      }
+      // Two files on the same origin can have different Cookie paths.
+      final String? itemCookie = await cookieHeader(item.uri);
       if (itemCookie == null || itemCookie.isEmpty) {
         withCookies.add(item);
       } else {
@@ -238,38 +226,34 @@ OtobanMediaScanResult normalizeOtobanMediaScan(
   final List<OtobanRejectedMedia> rejected = <OtobanRejectedMedia>[];
   final Set<String> seen = <String>{};
 
-  final Object? rawImages = decoded['images'];
-  if (rawImages is List) {
-    for (final Object? entry in rawImages) {
-      _collectImage(
-        entry,
-        base: base,
-        pageTitle: pageTitle,
-        referer: referer,
-        headers: headers,
-        options: options,
-        seen: seen,
-        items: items,
-        rejected: rejected,
-      );
-    }
+  // Legacy scans separate images and videos without recording their order.
+  // New scans supply the DOM index so filtering never groups media by type.
+  final rawImages = decoded['images'];
+  final rawVideos = decoded['videos'];
+  final candidates = [
+    if (rawImages is List)
+      for (final Object? entry in rawImages) (entry: entry, video: false),
+    if (rawVideos is List)
+      for (final Object? entry in rawVideos) (entry: entry, video: true),
+  ];
+  int? order(Object? entry) =>
+      entry is Map && entry['order'] is int ? entry['order'] as int : null;
+  if (candidates.every((c) => order(c.entry) != null)) {
+    candidates.sort((a, b) => order(a.entry)!.compareTo(order(b.entry)!));
   }
-
-  final Object? rawVideos = decoded['videos'];
-  if (rawVideos is List) {
-    for (final Object? entry in rawVideos) {
-      _collectVideo(
-        entry,
-        base: base,
-        pageTitle: pageTitle,
-        referer: referer,
-        headers: headers,
-        options: options,
-        seen: seen,
-        items: items,
-        rejected: rejected,
-      );
-    }
+  for (final candidate in candidates) {
+    final collect = candidate.video ? _collectVideo : _collectImage;
+    collect(
+      candidate.entry,
+      base: base,
+      pageTitle: pageTitle,
+      referer: referer,
+      headers: headers,
+      options: options,
+      seen: seen,
+      items: items,
+      rejected: rejected,
+    );
   }
 
   return OtobanMediaScanResult(
@@ -298,6 +282,12 @@ OtobanMediaScanResult _emptyScan(Uri pageUri, String fallbackTitle) {
     items: const <OtobanMediaItem>[],
   );
 }
+
+OtobanMediaRegion _region(Object? entry) => switch (entry) {
+  {'region': 'article'} => OtobanMediaRegion.article,
+  {'region': 'outside'} => OtobanMediaRegion.outside,
+  _ => OtobanMediaRegion.unknown,
+};
 
 void _collectImage(
   Object? entry, {
@@ -407,6 +397,7 @@ void _collectImage(
     OtobanMediaItem(
       uri: resolved,
       type: OtobanMediaType.image,
+      region: _region(entry),
       pageUri: base,
       pageTitle: pageTitle,
       referer: referer,
@@ -564,6 +555,7 @@ void _collectVideo(
       OtobanMediaItem(
         uri: resolved,
         type: OtobanMediaType.video,
+        region: _region(entry),
         pageUri: base,
         pageTitle: pageTitle,
         poster: poster,

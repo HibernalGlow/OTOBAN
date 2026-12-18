@@ -51,6 +51,8 @@ class OtobanBrowserStrings {
     this.useSidebarTabs = 'Use sidebar tabs',
     this.readerModeEnter = 'Reader mode',
     this.readerModeExit = 'Exit reader mode',
+    this.readerModeFailed = 'Could not switch reader mode. Try again.',
+    this.readerModeTimeout = 'Reader mode timed out. Try again.',
     this.readerModeEmpty = 'No readable article found on this page',
     this.scanMedia = 'Scan page media',
     this.scanMediaRunning = 'Scanning page media...',
@@ -62,6 +64,13 @@ class OtobanBrowserStrings {
     this.scanMediaVideosFilter = 'Videos',
     this.scanMediaSelectAll = 'Select all',
     this.scanMediaClearSelection = 'Clear',
+    this.scanMediaArticleFilter = 'Article',
+    this.scanMediaOutsideFilter = 'Outside article',
+    this.scanMediaUnknownFilter = 'Uncertain',
+    this.scanMediaInvertSelection = 'Invert',
+    this.scanMediaRangeHint =
+        'Tap the first item, then long-press or Shift-click the last to apply the same selection.',
+    this.downloadOnSend = 'Start downloading when sending',
     this.sendToReader = 'Send to Reader',
     this.skippedUnsupportedNotice =
         'Excluded unsupported streams that cannot be sent directly to Reader',
@@ -149,6 +158,8 @@ class OtobanBrowserStrings {
   final String useSidebarTabs;
   final String readerModeEnter;
   final String readerModeExit;
+  final String readerModeFailed;
+  final String readerModeTimeout;
   final String readerModeEmpty;
   final String scanMedia;
   final String scanMediaRunning;
@@ -160,6 +171,12 @@ class OtobanBrowserStrings {
   final String scanMediaVideosFilter;
   final String scanMediaSelectAll;
   final String scanMediaClearSelection;
+  final String scanMediaArticleFilter;
+  final String scanMediaOutsideFilter;
+  final String scanMediaUnknownFilter;
+  final String scanMediaInvertSelection;
+  final String scanMediaRangeHint;
+  final String downloadOnSend;
   final String sendToReader;
   final String skippedUnsupportedNotice;
   final String rejectedReasonBlob;

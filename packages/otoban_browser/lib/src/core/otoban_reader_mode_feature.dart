@@ -11,6 +11,7 @@ import 'package:otoban_web_core/otoban_web_core.dart';
 import 'otoban_browser_feature.dart';
 import 'otoban_browser_strings.dart';
 import 'otoban_browser_tab.dart';
+import 'otoban_reader_dom.dart';
 import 'otoban_browser_tabs_controller.dart';
 import '../ui/otoban_browser_icons.dart';
 
@@ -35,19 +36,18 @@ class OtobanReaderModeFeature extends OtobanBrowserFeature {
     OtobanReaderNoticeCallback? onNotice,
     OtobanErrorLogger? onError,
   }) : _strings = strings,
-       _extract = extractor ?? _defaultExtract,
+       _extract = extractor,
        _onNotice = onNotice,
        _onError = onError;
 
-  static Future<WebArticle> _defaultExtract(Uint8List html, Uri url) =>
-      WebArticleExtractor.extract(html, url);
+  static const _timeout = Duration(seconds: 10);
 
   final OtobanBrowserStrings _strings;
-  final OtobanReaderModeExtractor _extract;
+  final OtobanReaderModeExtractor? _extract;
   final OtobanReaderNoticeCallback? _onNotice;
   final OtobanErrorLogger? _onError;
   final Set<String> _activeTabs = <String>{};
-  final Set<String> _busy = <String>{};
+  final Map<String, Object> _busy = {};
   final OtobanBrowserFeatureNotifier _changes = OtobanBrowserFeatureNotifier();
 
   @override
@@ -58,14 +58,27 @@ class OtobanReaderModeFeature extends OtobanBrowserFeature {
   @override
   Listenable get actionsChanged => _changes;
 
+  bool isBusy(OtobanBrowserTab tab) => _busy.containsKey(tab.id);
+
+  void _reset(OtobanBrowserTab tab) {
+    final pending = _busy.remove(tab.id);
+    if (_activeTabs.remove(tab.id) || pending != null) _changes.notify();
+  }
+
+  @override
+  void onUrlChanged(
+    BuildContext context,
+    OtobanBrowserTab tab,
+    InAppWebViewController controller,
+    Uri? url,
+  ) => _reset(tab);
+
   @override
   Future<void> onLoadStop(
     OtobanBrowserTab tab,
     InAppWebViewController controller,
     Uri? url,
-  ) async {
-    if (_activeTabs.remove(tab.id)) _changes.notify();
-  }
+  ) async => _reset(tab);
 
   @override
   void onTabClosed(OtobanBrowserTab tab) {
@@ -73,51 +86,89 @@ class OtobanReaderModeFeature extends OtobanBrowserFeature {
     _busy.remove(tab.id);
   }
 
-  Future<void> _enter(BuildContext context, OtobanBrowserTab tab) async {
-    final InAppWebViewController? controller = tab.controller;
-    final Uri? url = tab.url;
-    if (controller == null || url == null || !_busy.add(tab.id)) return;
-    _changes.notify();
-    try {
-      final Object? rawHtml = await controller.evaluateJavascript(
-        source: kOtobanPageHtmlScript,
-      );
-      if (rawHtml is! String || rawHtml.isEmpty) {
-        _onNotice?.call(_strings.readerModeEmpty, isWarning: true);
-        return;
-      }
-      final Uint8List html = Uint8List.fromList(utf8.encode(rawHtml));
-      final WebArticle article = await _extract(html, url);
-      if (!otobanReaderModeAccepts(article)) {
-        _onNotice?.call(_strings.readerModeEmpty, isWarning: true);
-        return;
-      }
-      if (!context.mounted) return;
-      final OtobanReaderTheme theme = otobanReaderThemeOf(context);
-      await controller.evaluateJavascript(
-        source: buildOtobanReaderInstallScript(
-          bodyHtml: buildOtobanReaderBody(article, siteName: url.host),
-          css: buildOtobanReaderCss(theme),
-        ),
-      );
-      if (tab.url != url) return;
-      _activeTabs.add(tab.id);
-    } on Object catch (error, stack) {
-      _onError?.call('OtobanReaderMode.enter', error, stack);
-      _onNotice?.call(_strings.readerModeEmpty, isWarning: true);
-    } finally {
-      _busy.remove(tab.id);
-      _changes.notify();
-    }
+  @override
+  void onWebViewDisposed(OtobanBrowserTab tab) => onTabClosed(tab);
+
+  @override
+  void onTabActiveChanged(OtobanBrowserTab tab, {required bool active}) {
+    if (!active) _busy.remove(tab.id);
   }
 
-  Future<void> _exit(OtobanBrowserTab tab) async {
-    _activeTabs.remove(tab.id);
+  Future<WebArticle> _article(
+    InAppWebViewController controller,
+    Uri url,
+  ) async {
+    final extractor = _extract;
+    if (extractor == null) {
+      try {
+        // Avoid copying a whole document across the bridge on hosts without FFI.
+        FushiWebCoreLibrary.instance;
+      } on NativeLibraryUnavailableError {
+        final snapshot = await controller.evaluateJavascript(
+          source: kOtobanReaderDomScript,
+        );
+        return otobanReaderDomArticle(snapshot, url);
+      }
+    }
+    final html = await controller.evaluateJavascript(
+      source: kOtobanPageHtmlScript,
+    );
+    if (html is! String || html.trim().isEmpty) throw const FormatException();
+    return (extractor ?? WebArticleExtractor.extract)(utf8.encode(html), url);
+  }
+
+  Future<void> _toggle(BuildContext context, OtobanBrowserTab tab) async {
+    final controller = tab.controller;
+    final url = tab.url;
+    if (controller == null || url == null || isBusy(tab) || tab.loading) return;
+    final exiting = isActive(tab);
+    final token = Object();
+    _busy[tab.id] = token;
     _changes.notify();
+    bool current() =>
+        identical(_busy[tab.id], token) &&
+        identical(tab.controller, controller) &&
+        tab.url == url &&
+        context.mounted;
     try {
-      await tab.controller?.reload();
+      if (exiting) {
+        await controller.reload().timeout(_timeout);
+        if (current()) _activeTabs.remove(tab.id);
+        return;
+      }
+      final article = await _article(controller, url).timeout(_timeout);
+      if (!context.mounted || !current()) return;
+      if (!otobanReaderModeAccepts(article)) throw const FormatException();
+      final installed = await controller
+          .evaluateJavascript(
+            source: buildOtobanReaderInstallScript(
+              bodyHtml: buildOtobanReaderBody(article, siteName: url.host),
+              css: buildOtobanReaderCss(otobanReaderThemeOf(context)),
+            ),
+          )
+          .timeout(_timeout);
+      if (!current()) return;
+      if (installed != true && installed != 1) {
+        throw StateError('Reader document installation failed');
+      }
+      _activeTabs.add(tab.id);
     } on Object catch (error, stack) {
-      _onError?.call('OtobanReaderMode.exit', error, stack);
+      if (!current()) return;
+      _onError?.call(
+        exiting ? 'OtobanReaderMode.exit' : 'OtobanReaderMode.enter',
+        error,
+        stack,
+      );
+      _onNotice?.call(switch (error) {
+        TimeoutException() => _strings.readerModeTimeout,
+        FormatException() => _strings.readerModeEmpty,
+        _ => _strings.readerModeFailed,
+      }, isWarning: true);
+    } finally {
+      if (identical(_busy[tab.id], token)) {
+        _busy.remove(tab.id);
+        _changes.notify();
+      }
     }
   }
 
@@ -127,8 +178,8 @@ class OtobanReaderModeFeature extends OtobanBrowserFeature {
     OtobanBrowserTab tab,
   ) {
     final bool active = isActive(tab);
-    final bool busy = _busy.contains(tab.id);
-    final bool canEnter =
+    final bool busy = isBusy(tab);
+    final bool canToggle =
         !busy &&
         !tab.loading &&
         tab.controller != null &&
@@ -142,11 +193,7 @@ class OtobanReaderModeFeature extends OtobanBrowserFeature {
         selected: active,
         placement: OtobanBrowserActionPlacement.toolbar,
         priority: 60,
-        onPressed: active
-            ? () => unawaited(_exit(tab))
-            : canEnter
-            ? () => unawaited(_enter(context, tab))
-            : null,
+        onPressed: canToggle ? () => unawaited(_toggle(context, tab)) : null,
       ),
     ];
   }

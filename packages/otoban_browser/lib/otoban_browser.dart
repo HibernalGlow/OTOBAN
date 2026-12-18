@@ -91,6 +91,7 @@ export 'src/media/otoban_media_models.dart'
     show
         OtobanMediaCollection,
         OtobanMediaItem,
+        OtobanMediaRegion,
         OtobanMediaScanResult,
         OtobanMediaType,
         OtobanRejectedMedia,

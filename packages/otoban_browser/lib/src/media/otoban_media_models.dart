@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart';
 /// Media kind deliverable to a downstream Reader / Player.
 enum OtobanMediaType { image, video }
 
+/// Evidence from the rendered DOM. Absence of article evidence is [unknown].
+enum OtobanMediaRegion { article, outside, unknown }
+
 /// Why a candidate DOM element was excluded instead of being sent to Reader.
 enum OtobanRejectedMediaReason {
   blobUrl,
@@ -55,6 +58,7 @@ class OtobanMediaItem {
     required this.type,
     required this.pageUri,
     required this.pageTitle,
+    this.region = OtobanMediaRegion.unknown,
     this.poster,
     this.referer,
     Map<String, String> headers = const <String, String>{},
@@ -71,6 +75,7 @@ class OtobanMediaItem {
   final OtobanMediaType type;
   final Uri pageUri;
   final String pageTitle;
+  final OtobanMediaRegion region;
   final Uri? poster;
   final Uri? referer;
   Map<String, String>? _headers;
@@ -108,6 +113,7 @@ class OtobanMediaItem {
     OtobanMediaType? type,
     Uri? pageUri,
     String? pageTitle,
+    OtobanMediaRegion? region,
     Uri? poster,
     Uri? referer,
     Map<String, String>? headers,
@@ -121,6 +127,7 @@ class OtobanMediaItem {
     type: type ?? this.type,
     pageUri: pageUri ?? this.pageUri,
     pageTitle: pageTitle ?? this.pageTitle,
+    region: region ?? this.region,
     poster: poster ?? this.poster,
     referer: referer ?? this.referer,
     headers: headers ?? this.headers,
@@ -136,6 +143,7 @@ class OtobanMediaItem {
   Map<String, Object?> toJson() => <String, Object?>{
     'uri': uri.toString(),
     'type': type.name,
+    'region': region.name,
     'pageUri': pageUri.toString(),
     'pageTitle': pageTitle,
     if (poster != null) 'poster': poster.toString(),
@@ -159,6 +167,7 @@ class OtobanMediaItem {
       other.type == type &&
       other.pageUri == pageUri &&
       other.pageTitle == pageTitle &&
+      other.region == region &&
       other.poster == poster &&
       other.referer == referer &&
       mapEquals(other.headers, headers) &&
@@ -174,6 +183,7 @@ class OtobanMediaItem {
     type,
     pageUri,
     pageTitle,
+    region,
     poster,
     referer,
     Object.hashAll(headers.entries.map((e) => Object.hash(e.key, e.value))),
@@ -195,6 +205,7 @@ class OtobanMediaCollection {
     required this.pageUri,
     required this.pageTitle,
     required List<OtobanMediaItem> items,
+    this.downloadOnSend = false,
     this.referer,
     Map<String, String> headers = const <String, String>{},
   }) : items = List<OtobanMediaItem>.unmodifiable(items),
@@ -210,6 +221,9 @@ class OtobanMediaCollection {
   Map<String, String>? _headers;
   bool _released = false;
   final List<OtobanMediaItem> items;
+
+  /// One-shot request for this selection only. Do not serialize or restore it.
+  final bool downloadOnSend;
 
   bool get isReleased => _released;
   bool get isEmpty => items.isEmpty;
@@ -268,6 +282,7 @@ class OtobanMediaCollection {
       other.pageTitle == pageTitle &&
       other.referer == referer &&
       mapEquals(other.headers, headers) &&
+      other.downloadOnSend == downloadOnSend &&
       listEquals(other.items, items);
 
   @override
@@ -276,6 +291,7 @@ class OtobanMediaCollection {
     pageTitle,
     referer,
     Object.hashAll(headers.entries.map((e) => Object.hash(e.key, e.value))),
+    downloadOnSend,
     Object.hashAll(items),
   );
 }

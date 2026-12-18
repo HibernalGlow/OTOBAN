@@ -57,6 +57,7 @@ class OtobanBrowserController extends ChangeNotifier {
     readerMode = OtobanReaderModeFeature(
       strings: _strings,
       extractor: readerModeExtractor,
+      onNotice: (message, {isWarning = false}) => _readerNotices.add(message),
     );
     features = List<OtobanBrowserFeature>.unmodifiable(<OtobanBrowserFeature>[
       readerMode,
@@ -81,6 +82,9 @@ class OtobanBrowserController extends ChangeNotifier {
   final OtobanTabCommandDelegate? _commandDelegate;
   final OtobanCookieHeaderLookup? _cookieHeaderLookup;
 
+  final _readerNotices = StreamController<String>.broadcast();
+  Stream<String> get readerNotices => _readerNotices.stream;
+
   late final OtobanReaderModeFeature readerMode;
   late final List<OtobanBrowserFeature> features;
   late final OtobanTabsController tabs;
@@ -104,7 +108,9 @@ class OtobanBrowserController extends ChangeNotifier {
     }
     final InAppWebViewController? controller = target.controller;
     if (controller != null) {
-      unawaited(controller.loadUrl(urlRequest: URLRequest(url: WebUri.uri(url))));
+      unawaited(
+        controller.loadUrl(urlRequest: URLRequest(url: WebUri.uri(url))),
+      );
     }
   }
 
@@ -238,6 +244,7 @@ class OtobanBrowserController extends ChangeNotifier {
     for (final OtobanBrowserFeature f in features) {
       f.dispose();
     }
+    unawaited(_readerNotices.close());
     super.dispose();
   }
 }

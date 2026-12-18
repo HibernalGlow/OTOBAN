@@ -131,26 +131,53 @@ const String kOtobanDomMediaScanScript = r'''
 
   var state = window.__otobanMediaProbeState || { mseUrls: {}, drmElements: null };
 
-  var images = [];
-  var imgNodes = document.querySelectorAll('img');
-  for (var i = 0; i < imgNodes.length; i++) {
-    var img = imgNodes[i];
+  // DOM evidence only. Never discard a candidate on the basis of a region.
+  // Check every ancestor: a card inside a recommendation rail may be an
+  // <article> itself, even when that rail is part of the primary article.
+  var outside = /\b(related|recommend(?:ed|ations?)?|suggest(?:ed|ions?)?|read next|read also|more stories|you may also like|sidebar|side bar|nav|navigation|footer|comments?|promoted|sponsored|advert(?:ising|isements?)?|ads?)\b|相关推荐|相关阅读|相关文章|更多推荐|猜你喜欢|延伸阅读|推荐阅读/i;
+  var recommendationHeading = /^(?:related(?: (?:posts|articles|stories|videos|content))?|recommend(?:ed|ations?)(?: for you)?|suggested (?:posts|articles|videos)|read next|read also|more stories|you may also like|相关推荐|相关阅读|相关文章|更多推荐|猜你喜欢|延伸阅读|推荐阅读)\s*[:：]?$/i;
+  var article = /\b(?:article|post|entry|story) (?:body|content|text|main)\b|\barticlebody\b/i;
+  function regionOf(el) {
+    var inArticle = false;
+    for (var p = el; p && p !== document.body; p = p.parentElement) {
+      var tag = p.tagName;
+      var role = p.getAttribute('role');
+      if (/^(NAV|ASIDE|FOOTER)$/.test(tag) ||
+          /^(navigation|complementary|contentinfo|banner)$/.test(role)) {
+        return 'outside';
+      }
+      var label = [p.id, p.getAttribute('class'), p.getAttribute('aria-label'),
+                   p.getAttribute('data-testid')].join(' ')
+        .replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' ');
+      // Layout modifiers describe a sibling, not the contents of the wrapper.
+      label = label.replace(/\b(?:with|without|has|no) (?:a )?(?:sidebar|side bar|nav|navigation|footer|ads?)\b/gi, '');
+      if (outside.test(label)) return 'outside';
+      if (tag === 'SECTION' || tag === 'DIV') {
+        var first = p.firstElementChild;
+        if (first && /^H[2-6]$/.test(first.tagName) &&
+            recommendationHeading.test(cleanStr(first.textContent).slice(0, 100))) return 'outside';
+      }
+      if (tag === 'ARTICLE' || role === 'article' || article.test(label) ||
+          /\barticleBody\b/i.test(p.getAttribute('itemprop'))) inArticle = true;
+      if (tag === 'HEADER' && !p.closest('article,[role="article"]')) return 'outside';
+    }
+    return inArticle ? 'article' : 'unknown';
+  }
+
+  function readImage(img) {
     var url = imageRawUrl(img);
     var rect = img.getBoundingClientRect ? img.getBoundingClientRect() : { width: 0, height: 0 };
-    images.push({
+    return {
       url: url,
       w: img.complete && img.naturalWidth ? Math.round(img.naturalWidth) : 0,
       h: img.complete && img.naturalHeight ? Math.round(img.naturalHeight) : 0,
       dw: Math.round(rect.width || 0),
       dh: Math.round(rect.height || 0),
       label: cleanStr(img.getAttribute('alt') || img.getAttribute('title'))
-    });
+    };
   }
 
-  var videos = [];
-  var videoNodes = document.querySelectorAll('video');
-  for (var vIdx = 0; vIdx < videoNodes.length; vIdx++) {
-    var v = videoNodes[vIdx];
+  function readVideo(v) {
     var cur = cleanStr(v.currentSrc);
     var srcAttr = cleanStr(v.getAttribute('src') || v.src);
     var poster = cleanStr(v.getAttribute('poster') || v.poster);
@@ -175,7 +202,7 @@ const String kOtobanDomMediaScanScript = r'''
       (cur && state.mseUrls && state.mseUrls[cur]) ||
       (srcAttr && state.mseUrls && state.mseUrls[srcAttr])
     );
-    videos.push({
+    return {
       currentSrc: cur,
       src: srcAttr,
       sources: sources,
@@ -186,7 +213,19 @@ const String kOtobanDomMediaScanScript = r'''
       drm: hasMediaKeys || hasDrmFlag,
       mse: isMse,
       label: cleanStr(v.getAttribute('title') || v.getAttribute('aria-label'))
-    });
+    };
+  }
+
+  var images = [];
+  var videos = [];
+  var nodes = document.querySelectorAll('img,video');
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i];
+    var isVideo = el.tagName === 'VIDEO';
+    var item = isVideo ? readVideo(el) : readImage(el);
+    item.order = i;
+    item.region = regionOf(el);
+    (isVideo ? videos : images).push(item);
   }
 
   return JSON.stringify({

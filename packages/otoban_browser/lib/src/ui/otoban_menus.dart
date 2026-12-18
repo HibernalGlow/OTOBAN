@@ -106,9 +106,13 @@ class OtobanOverflowMenuButton extends StatelessWidget {
     return PopupMenuButton<Object>(
       tooltip: MaterialLocalizations.of(context).showMenuTooltip,
       padding: extent != null ? EdgeInsets.zero : const EdgeInsets.all(8),
-      constraints: extent != null
-          ? BoxConstraints.tightFor(width: extent, height: extent)
-          : null,
+      // PopupMenuButton.constraints sizes the entire popup. Only its trigger
+      // should inherit the toolbar's compact size.
+      style: extent == null
+          ? null
+          : IconButton.styleFrom(
+              fixedSize: Size.square(extent < 44 ? 44 : extent),
+            ),
       icon: OtobanBrowserIconTheme.buildIcon(
         context,
         OtobanBrowserIcon.more,
@@ -323,7 +327,9 @@ class OtobanOverflowMenuButton extends StatelessWidget {
                       : OtobanBrowserIcon.sidebar,
                 ),
                 title: Text(
-                  currentlySidebar ? strings.useTopTabs : strings.useSidebarTabs,
+                  currentlySidebar
+                      ? strings.useTopTabs
+                      : strings.useSidebarTabs,
                 ),
               ),
             ),
