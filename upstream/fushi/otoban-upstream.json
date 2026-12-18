@@ -531,10 +531,11 @@
     {
       "paths": [
         "packages/otoban_reader_document",
-        "packages/otoban_browser"
+        "packages/otoban_browser",
+        "packages/fushi_video_player"
       ],
       "declared_license": "GPL-3.0",
-      "license_basis": "Derived from Fushi UI/browser/reader modules under Fushi repository root LICENSE",
+      "license_basis": "Derived from Fushi UI/browser/reader/video modules under Fushi repository root LICENSE",
       "review": "pending downstream compatibility decision"
     },
     {

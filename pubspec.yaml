@@ -8,6 +8,7 @@ workspace:
   - packages/otoban_web_core
   - packages/otoban_reader_document
   - packages/otoban_browser
+  - packages/fushi_video_player
   - upstream/fushi/packages/fushi_web_core
   - upstream/fushi/packages/fushi_failures
   - upstream/fushi/packages/fushi_ffi_view

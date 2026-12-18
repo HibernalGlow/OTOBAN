@@ -1,12 +1,13 @@
 # Otoban
 
-Otoban is a home for reusable web-content capabilities derived from Fushi and adapted for independent Flutter hosts such as Venire and Ptilo.
+Otoban is a home for reusable web-content and media-playback capabilities derived from Fushi and adapted for independent Flutter hosts such as Venire and Ptilo.
 
 ## Packages
 
 - `packages/otoban_web_core`: thin Dart wrapper re-exporting Fushi's native article extraction FFI package.
 - `packages/otoban_reader_document`: Reader-mode article HTML/CSS builder and minimum-length/URL gates adapted from Fushi.
 - `packages/otoban_browser`: embeddable Flutter WebView browser (`OtobanBrowser`) adapted from Fushi's `tabs/`, `tab_view/`, `web_browser/`, and media scanner layers, decoupled from Fushi app providers, Riverpod `WidgetRef`, `FushiToast`, localization codegen, and bookshelf persistence.
+- `packages/fushi_video_player`: standalone Fushi video playback contracts, recovery, seek tracking, playable-end fix, jump history, and `media_kit`-based live controller port (consolidated from `HibernalGlow/playback-kit`).
 
 See [docs/integration.md](docs/integration.md) for the `OtobanBrowser` / `OtobanMediaCollection` embedding contract and excluded Fushi features, and [docs/upstream.md](docs/upstream.md) for pinned Fushi snapshot verification.
 
